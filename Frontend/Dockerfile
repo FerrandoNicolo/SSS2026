@@ -6,6 +6,8 @@ RUN git clone https://github.com/mmenapace/SomeBankingApp /app
 
 WORKDIR /app/frontend
 
+RUN git switch develop
+
 RUN npm install
 RUN npm run build 
 
@@ -13,8 +15,5 @@ RUN npm run build
 FROM nginx:alpine
 COPY --from=build /app/frontend/dist/SomeBankingFrontend/browser /usr/share/nginx/html
 
-##Modifica del Dockerfile per il Forntend che va a clonare la repo che contiene al suo intenro 
-##la Web App per poi eseguire le medesime azioni di instalazione e build che si avevano prima, 
-##ossia quando si andava a scaricare sulla nostra macchina locale il codice sorgente.
 
 #NOTA --> utilizzo AI per l'installazione di git
